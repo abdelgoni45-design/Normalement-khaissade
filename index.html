@@ -1,153 +1,56 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b5d4a">
-  <meta name="description" content="NÛR, bibliothèque numérique de Khassaides.">
-  <title>NÛR — Khassaides</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NÛR, mes Khassaïdes</title>
+<style>
+:root{color-scheme:light dark;--fond:#eef4f1;--carte:#fff;--texte:#12231d;--vert:#0b5d4a}
+@media(prefers-color-scheme:dark){:root{--fond:#0d1a16;--carte:#152620;--texte:#edf5f1;--vert:#6cc9aa}}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px}
+h1{color:var(--vert);margin:0 0 16px}
+details{background:var(--carte);border-radius:12px;padding:14px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}
+audio,iframe{width:100%;margin:12px 0;border:0}
+iframe{aspect-ratio:16/9}
+.ar{direction:rtl;font-size:26px;line-height:2;white-space:pre-line}
+.fr{white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+<h1>NÛR, mes Khassaïdes</h1>
+<div id="liste"></div>
+</main>
+<script>
+// AJOUTE TES KHASSAÏDES ICI (un bloc { ... } par khassaïde)
+// audio   : nom d'un fichier mp3 ajouté sur GitHub, ex. "chant1.mp3"
+// youtube : ou le code à la fin du lien, après "v=" ou "youtu.be/"
+const khassaides = [
+  {
+    titre: "Exemple à remplacer",
+    audio: "",
+    youtube: "",
+    arabe: `Colle ici le texte arabe`,
+    francais: `Colle ici la traduction en français`
+  },
+];
 
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f7f4ed;
-      --surface: #ffffff;
-      --text: #17221e;
-      --muted: #69736f;
-      --green: #0b5d4a;
-      --gold: #b68b24;
-      --border: #dedfd9;
-      --soft: #e9f2ed;
-    }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0d1513;
-      --surface: #14201d;
-      --text: #f0f4f1;
-      --muted: #a5b1ac;
-      --green: #62c4a5;
-      --gold: #dfbd68;
-      --border: #2b3a35;
-      --soft: #193129;
-    }
-
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.5;
-    }
-
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-
-    .shell {
-      width: min(920px, 100%);
-      margin: auto;
-      padding: 20px 18px 40px;
-    }
-
-    .topbar, .brand, .toolbar, .section-heading {
-      display: flex;
-      align-items: center;
-    }
-
-    .topbar { justify-content: space-between; }
-    .brand { gap: 12px; }
-
-    .logo {
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: #0b5d4a;
-      color: white;
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 21px;
-      letter-spacing: 3px;
-    }
-
-    .brand small {
-      color: var(--green);
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    .icon-button {
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 20px;
-    }
-
-    .hero {
-      margin-top: 26px;
-      padding: 34px 28px;
-      border-radius: 28px;
-      background:
-        radial-gradient(circle at 90% 10%, #ffffff25, transparent 35%),
-        linear-gradient(135deg, #0b5d4a, #128069);
-      color: white;
-      box-shadow: 0 20px 50px #0b5d4a25;
-    }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .hero .eyebrow { color: #ead59b; }
-
-    .hero h1 {
-      margin: 0;
-      max-width: 580px;
-      font-size: clamp(30px, 6vw, 48px);
-      line-height: 1.12;
-    }
-
-    .hero p:not(.eyebrow) {
-      max-width: 580px;
-      color: #ffffffc7;
-    }
-
-    .primary {
-      margin-top: 10px;
-      padding: 13px 18px;
-      border: 0;
-      border-radius: 14px;
-      background: white;
-      color: #0b5d4a;
-      font-weight: 750;
-    }
-
-    .notice {
-      margin: 18px 0 30px;
-      padding: 14px 16px;
-      border: 1px solid #b68b2450;
-      border-radius: 16px;
-      background: #b68b2412;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .section-heading {
-      justify-content: space-between;
-      gap: 
+for (const k of khassaides) {
+  const d = document.createElement("details");
+  const ajoute = (balise, props) =>
+    d.appendChild(Object.assign(document.createElement(balise), props));
+  ajoute("summary", { textContent: k.titre });
+  if (k.audio) ajoute("audio", { controls: true, preload: "none", src: k.audio });
+  if (k.youtube) ajoute("iframe", {
+    src: "https://www.youtube.com/embed/" + k.youtube,
+    title: k.titre, allowFullscreen: true, loading: "lazy"
+  });
+  ajoute("p", { className: "ar", lang: "ar", textContent: k.arabe });
+  ajoute("p", { className: "fr", textContent: k.francais });
+  document.getElementById("liste").appendChild(d);
+}
+</script>
+</body>
+</html>
